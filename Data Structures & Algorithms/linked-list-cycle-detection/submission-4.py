@@ -1,0 +1,26 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def hasCycle(self, head: Optional[ListNode]) -> bool:
+        # slow = head
+        # fast = head
+
+        # while fast and fast.next:
+        #     slow = slow.next
+        #     fast = fast.next.next
+        #     if slow == fast:
+        #         return True
+        # return False
+        curr = head
+        while curr and curr.next:
+            head = head.next
+            curr = curr.next.next
+            if head == curr:
+                # print(head.val, curr.val)
+                return True
+        return False
+        
